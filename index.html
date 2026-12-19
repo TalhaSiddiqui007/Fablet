@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131c" />
+  <title>Fablet — Guess the Movie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" id="homeLink" aria-label="Fablet home">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="brand-name">Fablet</span>
+      </a>
+      <div class="hud hidden" id="hud" aria-live="polite">
+        <div class="hud-item"><span class="hud-label">Frame</span><strong id="hudRound">1 / 3</strong></div>
+        <div class="hud-item"><span class="hud-label">Score</span><strong id="hudScore">0</strong></div>
+        <div class="hud-item"><span class="hud-label">Streak</span><strong id="hudStreak">0</strong></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="screen" id="startScreen">
+        <div class="hero">
+          <p class="eyebrow">One frame. One guess.</p>
+          <h1>Guess the movie</h1>
+          <p class="subtitle">Look at the frame and name the movie it comes from.</p>
+          <button type="button" class="btn btn-primary btn-lg" id="startBtn">Start guessing</button>
+          <p class="load-status" id="loadStatus" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="screen hidden" id="gameScreen" aria-label="Guess the movie frame">
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <article class="game-card">
+          <div class="frame-header">
+            <span class="badge badge-type" id="frameType">Movie</span>
+            <span class="badge badge-id" id="frameId">Frame 1</span>
+          </div>
+          <div class="frame-wrap"><img id="frameImage" src="" alt="Mystery movie frame" /></div>
+          <div class="phase" id="guessPhase">
+            <h2 class="phase-title">What is this frame from?</h2>
+            <form class="guess-form" id="guessForm" autocomplete="off">
+              <input type="text" id="guessInput" placeholder="Type a movie title..." aria-label="Your movie guess" />
+              <button type="submit" class="btn btn-primary">Guess</button>
+            </form>
+            <div class="helper-row">
+              <button type="button" class="btn-link" id="hintBtn">Show a hint</button>
+              <button type="button" class="btn-link" id="skipBtn">Reveal answer</button>
+            </div>
+            <p class="hint-box hidden" id="hintBox"></p>
+            <div class="feedback hidden" id="guessFeedback" aria-live="polite"></div>
+            <div class="action-row hidden" id="nextFrameRow">
+              <button type="button" class="btn btn-primary" id="nextFrameBtn">Next frame →</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="screen hidden" id="resultScreen">
+        <div class="result-card">
+          <p class="eyebrow">Round complete</p>
+          <h1 id="resultHeadline">Nice guessing!</h1>
+          <div class="score-summary">
+            <div class="summary-stat"><span class="summary-label">Score</span><strong id="finalScore">0</strong></div>
+            <div class="summary-stat"><span class="summary-label">Frames guessed</span><strong id="finalFrames">0 / 0</strong></div>
+          </div>
+          <div class="breakdown" id="breakdownList"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="playAgainBtn">Play again</button>
+            <button type="button" class="btn btn-secondary btn-lg" id="backHomeBtn">Back home</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">Fablet · Guess the title from the frame</footer>
+  </div>
+  <script src="frames/frames.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
